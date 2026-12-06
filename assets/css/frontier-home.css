@@ -60,14 +60,14 @@
   position: relative;
   display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: center;
 }
-.intro-copy { position: relative; z-index: 2; padding-block: clamp(32px, 5svh, 80px); font-family: var(--display-sans); }
+.intro-copy { position: relative; z-index: 2; container-type: inline-size; padding-block: clamp(32px, 5svh, 80px); font-family: var(--display-sans); }
 .intro-copy h1 {
   margin: 0 0 clamp(22px, 3.6svh, 44px);
-  font: 650 clamp(4.5rem, min(9.3vw, 16svh), 11.75rem)/1.04 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
-  letter-spacing: -.025em; color: var(--heading);
+  font: 650 clamp(2.25rem, 7.9vw, 11.75rem)/1.13 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  font-size: clamp(2.25rem, min(19.6cqi, 16svh), 11.75rem);
+  letter-spacing: -.012em; color: var(--heading);
 }
-.title-join { display: block; }
-.intro-copy h1 em { display: block; font: inherit; color: var(--muted); }
+.intro-copy h1 em { font: inherit; color: color-mix(in srgb, var(--heading) 55%, var(--muted)); }
 .intro-description { max-width: 24em; font-size: clamp(1.0625rem, 1.45vw, 1.5rem); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: clamp(20px, 3.3svh, 36px); }
 .action-solid, .action-outline {
@@ -192,7 +192,6 @@
 @media (min-width: 761px) and (max-width: 1020px) and (orientation: portrait) {
   .intro-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(22rem, 1fr); }
   .intro-copy { padding: clamp(32px, 4.4svh, 60px) 0 0; }
-  .title-join { display: inline; }
   .intro-copy h1 { font-size: clamp(5rem, 12vw, 7rem); }
   .intro-description { max-width: 30em; }
   .intro-art .frontier-field { inset: 0; }
@@ -211,7 +210,6 @@
   .frontier-intro { min-height: calc(100svh - var(--mast-height)); }
   .intro-layout { display: flex; flex-direction: column; align-items: stretch; }
   .intro-copy { padding: clamp(26px,5svh,54px) 0 0; }
-  .title-join { display: inline; }
   .intro-copy h1 { font-size: clamp(3.25rem,17vw,6.875rem); line-height: 1.08; margin-bottom: 20px; }
   .intro-description { max-width: 32em; font-size: 1rem; line-height: 1.75; }
   .intro-actions { gap: 8px 17px; margin-top: 16px; }
@@ -233,7 +231,5 @@
 }
 @media (min-width: 761px) and (max-height: 600px) {
   .intro-layout { min-height: 390px; }
-  .title-join { display: inline; }
-  .intro-copy h1 { font-size: clamp(3.5rem,7.6vw,6rem); }
 }
 @media (prefers-reduced-motion: reduce) { .field-motion { display: none; } }
