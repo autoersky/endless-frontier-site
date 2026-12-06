@@ -353,7 +353,8 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 90% 12%, #2b3b50 0%, #172435 44%, #0b121d 88%);
+  background-color: var(--paper);
+  background-image: var(--sky);
   opacity: var(--entry-shade, 1);
 }
 #entry-sky {
@@ -1915,7 +1916,7 @@ button {
 }
 
 .next-prev a:hover {
-  background: #0a0c0f;
+  background: var(--bg-raise);
 }
 
 .next-prev .dir {

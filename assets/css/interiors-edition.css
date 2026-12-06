@@ -4,7 +4,7 @@ body.edition-page {
   --text: var(--ink);
   --accent: inherit;
   --line: var(--rule);
-  --line-soft: #26313e;
+  --line-soft: inherit;
   --faint: var(--muted);
   --panel: inherit;
   --fail: #f4a69c;
@@ -25,7 +25,7 @@ body.edition-page .site-head, body.edition-page .site-head.is-stuck {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--paper);
+  background: var(--night);
   border-bottom: 1px solid var(--rule);
   backdrop-filter: none;
 }
@@ -38,11 +38,11 @@ body.edition-page .site-head .nav-cta, body.edition-page .detail-menu {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 9px; min-height: 42px; padding: 0 17px; border: 1px solid var(--rule); border-radius: 2px; font: 475 .875rem/1.4 var(--display-sans);
 }
-body.edition-page .site-head .nav-cta { color: var(--accent); background: #241f1d; border-color: #705646; }
+body.edition-page .site-head .nav-cta { color: var(--accent); background: var(--panel); border-color: #806d62; }
 body.edition-page .site-head .nav-cta:hover { color: var(--night); background: var(--accent); border-color: var(--accent); }
 body.edition-page .detail-menu { display: none; color: var(--ink); }
 
-body.edition-page .page-head { background: var(--paper); padding: clamp(21px, 2.4vw, 40px) 0 clamp(36px, 4.6vw, 76px); border-bottom: 1px solid var(--rule); }
+body.edition-page .page-head { background-color: var(--paper); background-image: var(--sky); padding: clamp(21px, 2.4vw, 40px) 0 clamp(36px, 4.6vw, 76px); border-bottom: 1px solid var(--rule); }
 body.edition-page .crumb {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 clamp(30px, 4.3vw, 66px);
   color: var(--faint); font: 450 .8125rem/1.6 var(--sans); text-transform: none; letter-spacing: 0;
@@ -118,7 +118,7 @@ body.manifest-page .record-cover .hero-actions { margin: 0; }
 }
 .manifest-page .package-table .mono { font: 400 .875rem/1.6 var(--mono); overflow-wrap: anywhere; }
 .manifest-page .package-table td:first-child { font-weight: 600; }
-body.edition-page .stage { background: #0a1017; border: 1px solid var(--rule); }
+body.edition-page .stage { background: var(--night); border: 1px solid var(--rule); }
 body.edition-page .stage canvas { display: block; max-width: 100%; height: clamp(270px, 38vw, 500px); }
 body.edition-page .stage-bar { gap: 8px 16px; border-color: var(--rule); padding: 14px; font: 400 .8125rem/1.65 var(--mono); color: var(--muted); align-items: center; }
 .edition-page .cad-tools { display: flex; flex-wrap: wrap; gap: 5px; }

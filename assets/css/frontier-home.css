@@ -53,7 +53,8 @@
   grid-template-rows: 1fr auto;
   min-height: calc(100vh - var(--mast-height) - 1px);
   min-height: calc(100svh - var(--mast-height) - 1px);
-  background: radial-gradient(ellipse at 70% 40%, #151d29 0, #0e1520 38%, var(--bg) 71%);
+  background-color: var(--paper);
+  background-image: var(--sky);
 }
 .intro-layout {
   position: relative;
@@ -104,19 +105,15 @@
 .field-poster { display: block; object-fit: contain; }
 .frontier-field canvas { display: block; transform-origin: 50% 53%; }
 .field-ready .field-poster { visibility: hidden; }
-.field-controls {
+.field-motion {
   position: absolute; right: 0; bottom: clamp(12px,4vh,50px); z-index: 2;
-  display: flex; gap: 8px; align-items: center;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid #8292a6; background: var(--night); color: var(--text);
 }
-.field-controls button {
-  min-height: 40px; border: 1px solid #717d8a; background: #101722; color: var(--text);
-}
-.entry-replay { padding: 0 12px; border-radius: 4px; font: 500 .8125rem/1.4 var(--display-sans); }
-.field-motion { display: grid; place-items: center; width: 40px; border-radius: 50%; }
 .field-motion span { width: 10px; height: 11px; border-inline: 3px solid currentColor; }
 .field-motion.is-paused span { width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
-.field-controls button:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
-.home .frontier-mast { background: #0b1018; }
+.field-motion:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
+.home .frontier-mast { background: var(--night); }
 .home .mast-brand small { color: #c1ccd7; }
 .home .mast-download, .home .mast-menu { min-height: 42px; border-radius: 4px; }
 .mast-links a { transition: color 150ms var(--ease); }
@@ -138,7 +135,8 @@
 .about-section {
   display: grid; align-items: center; min-height: calc(100svh - var(--mast-height) - 94px);
   padding-block: clamp(64px, 9vh, 112px); border-top: 1px solid var(--rule);
-  background: #10161f;
+  background-color: var(--paper);
+  background-image: var(--sky);
 }
 .about-layout {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
@@ -230,9 +228,7 @@
   .intro-access { margin-top: 8px; }
   .intro-art { flex: 1 0 clamp(180px,50vw,300px); margin-inline: calc(0px - var(--gut)); }
   .intro-art .frontier-field { inset: 0; }
-  .field-controls { right: var(--gut); bottom: 10px; }
-  .field-controls button { min-height: 44px; }
-  .field-motion { width: 44px; }
+  .field-motion { right: var(--gut); bottom: 10px; width: 44px; height: 44px; }
   .collection-stats { grid-template-columns: 1fr 1fr 1.32fr; padding-block: 15px; }
   .collection-stats > div { flex-direction: column; gap: 4px; }
   .collection-stats > div + div { padding-left: 15px; }

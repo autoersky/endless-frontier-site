@@ -6,7 +6,6 @@
   const sky = curtain?.querySelector('#entry-sky');
   const ring = document.getElementById('frontier-field-canvas');
   const field = ring?.parentElement;
-  const replay = document.querySelector('.entry-replay');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!sky?.hasAttribute('data-meteor-ready') || !field) {
     page.classList.remove('intro-cover');
@@ -74,14 +73,15 @@
     if (!document.hidden) frame = requestAnimationFrame(paint);
   }
 
-  function play({explicit = false, destination = ''} = {}) {
-    if (run || !field.classList.contains('field-ready')) return;
-    if (!explicit && (motion.matches || document.querySelector('.field-motion.is-paused'))) return;
+  function startIfPending() {
+    const pending = page.hasAttribute('data-entry-pending');
+    delete page.dataset.entryPending;
+    page.classList.remove('intro-cover');
+    if (!pending || motion.matches || document.querySelector('.field-motion.is-paused')) return;
     run = new AbortController();
     const {signal} = run;
-    elapsed = 0;
     lastFormation = 0;
-    returnHash = destination;
+    returnHash = location.hash === '#top' ? '' : location.hash;
     page.classList.add('intro-cover', 'intro-arrival');
 
     for (const type of ['wheel', 'touchmove', 'pointerdown', 'pagehide']) {
@@ -98,29 +98,9 @@
     resumeWhenVisible();
   }
 
-  for (const brand of document.querySelectorAll('.mast-brand[href="#top"]')) {
-    brand.addEventListener('click', event => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-          motion.matches || document.querySelector('.field-motion.is-paused')) return;
-      window.scrollTo({top: 0, behavior: 'instant'});
-      play();
-    });
-  }
-  replay?.addEventListener('click', () => {
-    window.scrollTo({top: 0, behavior: 'instant'});
-    play({explicit: true});
-  });
-
-  function enable() {
-    if (replay) replay.hidden = false;
-    const pending = page.hasAttribute('data-entry-pending');
-    delete page.dataset.entryPending;
-    page.classList.remove('intro-cover');
-    if (pending) play({destination: location.hash === '#top' ? '' : location.hash});
-  }
-  if (field.classList.contains('field-ready')) enable();
+  if (field.classList.contains('field-ready')) startIfPending();
   else {
     page.classList.remove('intro-cover');
-    field.addEventListener('frontier-field-ready', enable, {once: true});
+    field.addEventListener('frontier-field-ready', startIfPending, {once: true});
   }
 })();

@@ -1,8 +1,8 @@
 /* The catalog and evaluation share a measure, heading scale and ruled rows. */
 #datasets, #evaluation {
   --index-control-line: #66778b;
-  --index-hover: #1c2734;
-  --index-highlight: #252426;
+  --index-hover: var(--bg-raise);
+  --index-highlight: #343f4e;
   color: var(--ink);
   padding-block: clamp(54px, 6.3vw, 100px);
 }
@@ -153,7 +153,7 @@
 #evaluation .score-scroll button:disabled { opacity: .45; cursor: auto; }
 #evaluation .results { width: 100%; min-width: 690px; border-collapse: collapse; text-align: start; }
 #evaluation .results thead th {
-  color: var(--ink); background: #202c39; letter-spacing: 0;
+  color: var(--ink); background: var(--bg-raise); letter-spacing: 0;
   font: 550 .8125rem/1.35 var(--sans); border-bottom: 1px solid var(--rule);
   padding: 14px; text-align: end;
 }
@@ -205,7 +205,7 @@
 }
 #evaluation .lanes {
   margin: 0 0 24px; border: 1px solid var(--line); border-radius: 0;
-  background: #101823; padding: clamp(10px, 2vw, 26px);
+  background: var(--night); padding: clamp(10px, 2vw, 26px);
 }
 #evaluation .lanes canvas { display: block; width: 100%; height: clamp(250px, 25vw, 340px); }
 #evaluation .replay-details { border: 0; margin: 0; padding: 0; }

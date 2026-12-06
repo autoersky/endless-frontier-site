@@ -8,20 +8,22 @@
 
 :root {
   color-scheme: dark;
-  --paper: #0c1119;
+  --paper: #202b3c;
   --ink: #eef2f5;
   --accent: #f4ac73;
-  --night: #0b1018;
+  --night: #1e2839;
   --muted: #aebac8;
-  --rule: #303b49;
+  --rule: #46546a;
   --bg: var(--paper);
-  --bg-raise: #121923;
-  --panel: #151d29;
+  --bg-raise: #2f3d52;
+  --panel: #273245;
+  --sky: linear-gradient(0deg, rgb(8 20 36 / 20%), transparent 88%),
+         linear-gradient(90deg, var(--night), var(--panel));
   --line: var(--rule);
-  --line-soft: #26303c;
+  --line-soft: #39465b;
   --text: var(--ink);
   --heading: var(--ink);
-  --faint: #99a7b8;
+  --faint: #a1afc0;
 
   --accent-hover: #ffd4a8;
   --accent-deep: #a66f4a;
@@ -36,6 +38,7 @@
   --ease: cubic-bezier(.22,.68,.21,1);
 }
 [hidden] { display: none !important; }
+html { background-color: var(--paper); }
 body { background: var(--paper); color: var(--ink); overflow-x: visible; }
 body::after { content: none; }
 ::selection { color: #17120e; background: #f6b685; }
@@ -58,7 +61,6 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 .frontier-mark::after, .brand-mark::after { inset: 9px; background: #ffd2a3; border-radius: 1px; transform: rotate(45deg); }
 .site-foot {
   --ink: #f5f7fc; --text: var(--ink); --heading: var(--ink); --muted: #bac6d8; --faint: #a8b5cb;
-  --rule: #34415b; --line: var(--rule); --line-soft: var(--rule);
   color: var(--ink); background: var(--night); padding: 21px 0;
 }
 .site-foot :focus-visible { outline-color: #ffd3a5; }
