@@ -66,9 +66,10 @@
   margin: 0 0 clamp(22px, 3.6svh, 44px);
   font: 650 clamp(2rem, 5.7vw, 9rem)/1.15 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
   font-size: clamp(2rem, min(13.3cqi, 16svh), 9rem);
+  margin-inline-end: -.5em;
   letter-spacing: -.012em; color: var(--muted);
 }
-.intro-copy h1 strong { font-size: 1.06em; font-weight: inherit; color: var(--heading-emphasis); }
+.intro-copy h1 strong { font-size: 1.14em; font-weight: inherit; color: var(--heading-emphasis); }
 .intro-description { max-width: 24em; font-size: clamp(1.0625rem, 1.45vw, 1.5rem); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: clamp(20px, 3.3svh, 36px); }
 .action-solid, .action-outline {
@@ -191,7 +192,7 @@
 @media (min-width: 761px) and (max-width: 1020px) and (orientation: portrait) {
   .intro-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(22rem, 1fr); }
   .intro-copy { padding: clamp(32px, 4.4svh, 60px) 0 0; }
-  .intro-copy h1 { font-size: clamp(4rem, min(12vw, 13.3cqi), 7rem); }
+  .intro-copy h1 { font-size: clamp(4rem, min(12vw, 12.8cqi), 7rem); margin-inline-end: -.25em; }
   .intro-description { max-width: 30em; }
   .intro-art .frontier-field { inset: 0; }
 }
@@ -209,7 +210,7 @@
   .frontier-intro { min-height: calc(100svh - var(--mast-height)); }
   .intro-layout { display: flex; flex-direction: column; align-items: stretch; }
   .intro-copy { padding: clamp(26px,5svh,54px) 0 0; }
-  .intro-copy h1 { font-size: clamp(2rem,min(12.3vw, 13.3cqi),5.75rem); line-height: 1.14; margin-bottom: 20px; }
+  .intro-copy h1 { font-size: clamp(2rem,min(12.3vw, 12.8cqi),5.75rem); line-height: 1.14; margin-inline-end: -.25em; margin-bottom: 20px; }
   .intro-description { max-width: 32em; font-size: 1rem; line-height: 1.75; }
   .intro-actions { gap: 8px 17px; margin-top: 16px; }
   .action-solid, .action-outline { min-height: 44px; font-size: .9375rem; }
