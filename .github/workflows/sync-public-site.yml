@@ -1,0 +1,73 @@
+name: Sync public website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - data-samples.html
+      - assets/**
+      - samples/**
+      - .github/workflows/sync-public-site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: sync-public-website
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the latest main branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Prepare the website files
+        run: |
+          mkdir "$RUNNER_TEMP/website"
+          git archive HEAD -- index.html data-samples.html assets samples |
+            tar -x -C "$RUNNER_TEMP/website"
+
+      - name: Sync the published copy
+        env:
+          DEPLOY_KEY: ${{ secrets.PAGES_SYNC_DEPLOY_KEY }}
+        run: |
+          : "${DEPLOY_KEY:?Missing PAGES_SYNC_DEPLOY_KEY}"
+          umask 077
+          key_file=$(mktemp)
+          known_hosts=$(mktemp)
+          trap 'rm -f "$key_file" "$known_hosts"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key_file"
+          unset DEPLOY_KEY
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$known_hosts"
+          export GIT_SSH_COMMAND="ssh -i '$key_file' -o IdentitiesOnly=yes -o UserKnownHostsFile='$known_hosts' -o StrictHostKeyChecking=yes"
+
+          source_revision=$(git rev-parse HEAD)
+          git clone --depth 1 --branch main git@github.com:autoersky/endless-frontier-public.git "$RUNNER_TEMP/published"
+          cd "$RUNNER_TEMP/published"
+          if git log -1 --format=%B | grep -Fxq "Source-Revision: $source_revision"; then
+            echo "This revision is already synced."
+            exit 0
+          fi
+
+          website="$RUNNER_TEMP/website"
+          cp "$website/index.html" "$website/data-samples.html" .
+          rsync -a --delete "$website/assets/" assets/
+          rsync -a --delete "$website/samples/" samples/
+          git add -A -- index.html data-samples.html assets samples
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --allow-empty -m "Sync website from ${source_revision:0:12}" -m "Source-Revision: $source_revision"
+          git push origin HEAD:main
