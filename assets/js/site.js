@@ -14,16 +14,6 @@
   if (head && !document.body.classList.contains('home')) {
     const nav = head.querySelector('.nav');
 
-    // A local file viewer may omit the referrer when returning to the cover.
-    if (location.protocol === 'file:') {
-      for (const link of document.querySelectorAll('a[href]')) {
-        if (!/^(?:\.\.\/)?index\.html$/.test(link.getAttribute('href'))) continue;
-        const destination = new URL(link.href);
-        destination.searchParams.set('sample-return', '1');
-        link.href = destination.href;
-      }
-    }
-
     const menu = document.createElement('button');
     menu.type = 'button';
     menu.className = 'detail-menu';

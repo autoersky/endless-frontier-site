@@ -104,13 +104,18 @@
 .field-poster { display: block; object-fit: contain; }
 .frontier-field canvas { display: block; transform-origin: 50% 53%; }
 .field-ready .field-poster { visibility: hidden; }
-.field-motion {
-  position: absolute; right: 0; bottom: clamp(12px,4vh,50px); z-index: 2; display: grid; place-items: center;
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid #57616d; background: #101722; color: #c8d1dc;
+.field-controls {
+  position: absolute; right: 0; bottom: clamp(12px,4vh,50px); z-index: 2;
+  display: flex; gap: 8px; align-items: center;
 }
+.field-controls button {
+  min-height: 40px; border: 1px solid #717d8a; background: #101722; color: var(--text);
+}
+.entry-replay { padding: 0 12px; border-radius: 4px; font: 500 .8125rem/1.4 var(--display-sans); }
+.field-motion { display: grid; place-items: center; width: 40px; border-radius: 50%; }
 .field-motion span { width: 10px; height: 11px; border-inline: 3px solid currentColor; }
 .field-motion.is-paused span { width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
-.field-motion:hover { border-color: var(--accent); color: var(--accent); }
+.field-controls button:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
 .home .frontier-mast { background: #0b1018; }
 .home .mast-brand small { color: #c1ccd7; }
 .home .mast-download, .home .mast-menu { min-height: 42px; border-radius: 4px; }
@@ -225,7 +230,9 @@
   .intro-access { margin-top: 8px; }
   .intro-art { flex: 1 0 clamp(180px,50vw,300px); margin-inline: calc(0px - var(--gut)); }
   .intro-art .frontier-field { inset: 0; }
-  .field-motion { right: var(--gut); bottom: 10px; }
+  .field-controls { right: var(--gut); bottom: 10px; }
+  .field-controls button { min-height: 44px; }
+  .field-motion { width: 44px; }
   .collection-stats { grid-template-columns: 1fr 1fr 1.32fr; padding-block: 15px; }
   .collection-stats > div { flex-direction: column; gap: 4px; }
   .collection-stats > div + div { padding-left: 15px; }

@@ -13,31 +13,32 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/release.css">
 <link rel="stylesheet" href="assets/css/edition.css">
-<link rel="stylesheet" href="assets/css/frontier-home.css">
+<link rel="stylesheet" href="assets/css/frontier-home.css?v=20261206-entry">
 <link rel="stylesheet" href="assets/css/catalog-evaluation.css">
 <script>
 (() => {
-  const url = new URL(location.href);
-  const localReturn = url.protocol === 'file:' && url.searchParams.has('sample-return');
-  if (localReturn) {
-    url.searchParams.delete('sample-return');
-    try { history.replaceState(history.state, '', url.href); } catch { /* Some file viewers restrict history updates. */ }
-  }
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
-  const previous = document.referrer && new URL(document.referrer);
-  const detailVisit = previous && previous.origin === url.origin &&
-    (previous.pathname.startsWith(new URL('samples/', url).pathname) ||
-     previous.pathname.replace(/\.html$/, '') === new URL('data-samples', url).pathname);
+  const deepLink = location.hash && location.hash !== '#top';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigation === 'back_forward' ||
-      (url.hash && url.hash !== '#top') || (navigation !== 'reload' && (localReturn || detailVisit))) return;
+      (navigation !== 'reload' && deepLink)) return;
 
   const page = document.documentElement;
+  page.dataset.entryPending = '';
   page.classList.add('intro-cover');
-  function revealIfUnavailable() {
-    if (!document.querySelector('.entry-curtain[data-entry-ready]')) page.classList.remove('intro-cover');
+  function releaseCover() {
+    if (page.hasAttribute('data-entry-pending')) page.classList.remove('intro-cover');
   }
-  window.addEventListener('load', revealIfUnavailable, {once: true});
-  setTimeout(revealIfUnavailable, 4000);
+  function cancelPending() {
+    releaseCover();
+    delete page.dataset.entryPending;
+  }
+  // Let visitors read immediately if the renderers arrive late, and honor
+  // their first interaction if they have already started using the page.
+  for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown', 'hashchange', 'pagehide']) {
+    window.addEventListener(type, cancelPending, {once: true, passive: true});
+  }
+  window.addEventListener('load', releaseCover, {once: true});
+  setTimeout(releaseCover, 4000);
 })();
 </script>
 </head>
@@ -85,7 +86,10 @@
              width="1560" height="890" alt="" fetchpriority="high">
         <canvas id="frontier-field-canvas"></canvas>
       </div>
-      <button class="field-motion" type="button" aria-controls="frontier-field-canvas" aria-label="暂停粒子动画" title="暂停粒子动画" hidden><span aria-hidden="true"></span></button>
+      <div class="field-controls" role="group" aria-label="动画控制">
+        <button class="entry-replay" type="button" aria-controls="entry-sky frontier-field-canvas" hidden>重播开场</button>
+        <button class="field-motion" type="button" aria-controls="frontier-field-canvas" aria-label="暂停粒子动画" title="暂停粒子动画" hidden><span aria-hidden="true"></span></button>
+      </div>
     </div>
   </div>
   <dl class="shell collection-stats" data-stagger aria-label="本期数据概览">
@@ -533,9 +537,9 @@ JSON</pre>
 </footer>
 
 <script src="assets/js/frontier-home.js" defer></script>
-<script src="assets/js/frontier-field.js" defer></script>
-<script src="assets/js/meteor.js" defer></script>
-<script src="assets/js/field-arrival.js" defer></script>
+<script src="assets/js/frontier-field.js?v=20261206-entry" defer></script>
+<script src="assets/js/meteor.js?v=20261206-entry" defer></script>
+<script src="assets/js/field-arrival.js?v=20261206-entry" defer></script>
 <script src="assets/js/catalog-index.js" defer></script>
 <script src="assets/js/lanes.js" defer></script>
 <script src="assets/js/trace.js" defer></script>

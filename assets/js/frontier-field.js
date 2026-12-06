@@ -257,7 +257,10 @@
     if (rebuild) buildCloud(compact);
     draw();
     sync();
-    field.classList.add('field-ready');
+    if (!field.classList.contains('field-ready')) {
+      field.classList.add('field-ready');
+      field.dispatchEvent(new Event('frontier-field-ready'));
+    }
   }
 
   canvas.addEventListener('frontier-entry-frame', ({detail}) => {

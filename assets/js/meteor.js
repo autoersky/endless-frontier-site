@@ -193,4 +193,5 @@
     if (!detail || !Number.isFinite(detail.elapsed) || !Number.isFinite(detail.x) || !Number.isFinite(detail.y)) return;
     paint(Math.max(0, detail.elapsed), impactTime, detail.x, detail.y);
   });
+  canvas.dataset.meteorReady = '';
 })();
