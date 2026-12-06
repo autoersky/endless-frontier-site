@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Frontier Serif SC';
-  src: url('../fonts/frontier-serif-sc.woff2') format('woff2');
+  src: url('../fonts/frontier-serif-sc.woff2?v=20261206-slogan') format('woff2');
   font-style: normal;
   font-weight: 650;
   font-display: swap;
@@ -63,8 +63,8 @@
 .intro-copy { position: relative; z-index: 2; container-type: inline-size; padding-block: clamp(32px, 5svh, 80px); font-family: var(--display-sans); }
 .intro-copy h1 {
   margin: 0 0 clamp(22px, 3.6svh, 44px);
-  font: 650 clamp(2.25rem, 7.9vw, 11.75rem)/1.13 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
-  font-size: clamp(2.25rem, min(19.6cqi, 16svh), 11.75rem);
+  font: 650 clamp(2rem, 5.7vw, 9rem)/1.15 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  font-size: clamp(2rem, min(14.2cqi, 16svh), 9rem);
   letter-spacing: -.012em; color: var(--heading);
 }
 .intro-copy h1 em { font: inherit; color: color-mix(in srgb, var(--heading) 55%, var(--muted)); }
@@ -192,7 +192,7 @@
 @media (min-width: 761px) and (max-width: 1020px) and (orientation: portrait) {
   .intro-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(22rem, 1fr); }
   .intro-copy { padding: clamp(32px, 4.4svh, 60px) 0 0; }
-  .intro-copy h1 { font-size: clamp(5rem, 12vw, 7rem); }
+  .intro-copy h1 { font-size: clamp(4rem, 12vw, 7rem); }
   .intro-description { max-width: 30em; }
   .intro-art .frontier-field { inset: 0; }
 }
@@ -210,7 +210,7 @@
   .frontier-intro { min-height: calc(100svh - var(--mast-height)); }
   .intro-layout { display: flex; flex-direction: column; align-items: stretch; }
   .intro-copy { padding: clamp(26px,5svh,54px) 0 0; }
-  .intro-copy h1 { font-size: clamp(3.25rem,17vw,6.875rem); line-height: 1.08; margin-bottom: 20px; }
+  .intro-copy h1 { font-size: clamp(2rem,12.5vw,5.75rem); line-height: 1.14; margin-bottom: 20px; }
   .intro-description { max-width: 32em; font-size: 1rem; line-height: 1.75; }
   .intro-actions { gap: 8px 17px; margin-top: 16px; }
   .action-solid, .action-outline { min-height: 44px; font-size: .9375rem; }
@@ -224,7 +224,7 @@
   .mast-inner { column-gap: 6px; }
   .mast-inner .mast-brand { gap: 7px; }
   .mast-inner .mast-brand small { font-size: 8px; letter-spacing: .07em; }
-  .mast-inner .frontier-mark { width: 26px; height: 26px; }
+  .mast-inner .mast-symbol { width: 30px; height: 30px; }
   .mast-menu, .mast-download { padding-inline: 8px; }
   .mast-download .download-symbol { display: none; }
   .intro-actions { gap: 8px 14px; }

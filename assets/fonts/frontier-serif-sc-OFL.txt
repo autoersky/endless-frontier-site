@@ -1,7 +1,7 @@
 © 2017-2023 Adobe (http://www.adobe.com/).
 
 Frontier Serif SC is a renamed subset of Noto Serif SC 2.02.
-This static 650-weight instance contains the nine Chinese characters
+This static 650-weight instance contains the thirteen Chinese characters
 used in the homepage title.
 
 This Font Software is licensed under the SIL Open Font License,
