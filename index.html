@@ -482,43 +482,53 @@ JSON</pre>
   </div>
 </section>
 
-</main>
-
 <!-- ============ 关于我们 ============ -->
-<footer class="site-foot" id="about">
-  <div class="shell">
-    <div class="foot-grid" data-stagger>
-      <div class="foot-brand" data-reveal>
-        <a class="mast-brand" href="#top" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
-        <h2>无界前沿（上海）科技有限公司</h2>
-        <p>科学与工程领域的大模型训练数据与评测</p>
+<section class="about-section" id="about" aria-labelledby="about-title">
+  <div class="shell about-layout" data-stagger>
+    <div class="about-intro" data-reveal>
+      <h2 class="about-label" id="about-title">关于我们</h2>
+      <p class="about-name">无界前沿<span>（上海）</span><br>科技有限公司</p>
+      <p class="about-description">科学与工程领域的大模型训练数据与评测</p>
+      <div class="about-contact">
+        <h3>联系</h3>
+        <a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a>
       </div>
-      <div class="foot-col" data-reveal>
+    </div>
+    <div class="about-details" data-reveal>
+      <div class="about-founders">
         <h3>创始人</h3>
         <ul>
-          <li><b>陈思衡</b> · 上海交通大学副教授</li>
-          <li><b>张林峰</b> · 上海交通大学助理教授</li>
+          <li><strong>陈思衡</strong><span>上海交通大学副教授</span></li>
+          <li><strong>张林峰</strong><span>上海交通大学助理教授</span></li>
         </ul>
       </div>
-      <div class="foot-col" data-reveal>
+      <div class="about-samples">
         <h3>样例数据</h3>
-        <ul>
-          <li><a href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer">上海交通大学网盘 ↗</a></li>
-          <li><a href='data-samples.html'>下载说明与包内结构</a></li>
-          <li>提取码请向张林峰索取</li>
-        </ul>
-      </div>
-      <div class="foot-col" data-reveal>
-        <h3>联系</h3>
-        <ul>
-          <li><a href="mailto:zhanglinfeng@sjtu.edu.cn">zhanglinfeng@sjtu.edu.cn</a></li>
-        </ul>
+        <div class="about-resources">
+          <a href="https://pan.sjtu.edu.cn/web/share/830b83a589e4c0afaf44bf97ace0c860" target="_blank" rel="noopener noreferrer">上海交通大学网盘 <span aria-hidden="true">↗</span></a>
+          <a href="data-samples.html">下载说明与包内结构 <span aria-hidden="true">→</span></a>
+        </div>
+        <p>提取码请向张林峰索取</p>
       </div>
     </div>
-    <div class="foot-bar">
-      <span>© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</span>
-      <a href="#top">返回顶部 ↑</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="shell footer-inner">
+    <div class="footer-identity">
+      <a class="mast-brand" href="#top" aria-label="无界前沿首页"><span class="frontier-mark" aria-hidden="true"></span><span>无界前沿<small lang="en">Endless Frontier</small></span></a>
+      <small class="footer-copyright">© 2026 无界前沿（上海）科技有限公司 · 数据样例目录</small>
     </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="#datasets">数据目录</a>
+      <a href="#evaluation">模型评测</a>
+      <a href="#updates">更新记录</a>
+      <a href="#about">关于我们</a>
+      <a href="data-samples.html">下载样例</a>
+    </nav>
+    <a class="footer-top" href="#top" aria-label="返回顶部" title="返回顶部"><span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 

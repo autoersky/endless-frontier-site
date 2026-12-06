@@ -1557,81 +1557,6 @@ button {
   margin-top: 0;
 }
 
-.foot-grid {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: 48px;
-  padding-bottom: 72px;
-}
-
-.foot-brand h2 {
-  margin-top: 22px;
-  font-size: 17px;
-  font-weight: 560;
-  letter-spacing: 0.01em;
-}
-
-.foot-brand p {
-  margin-top: 8px;
-  font-size: 13.5px;
-  color: var(--muted);
-  line-height: 1.75;
-  max-width: 24em;
-}
-
-.foot-col li {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.foot-col li b {
-  color: var(--text);
-  font-weight: 540;
-}
-
-.foot-col h4 {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin-bottom: 20px;
-  font-weight: 400;
-}
-
-.foot-col li + li {
-  margin-top: 11px;
-}
-
-.foot-col a {
-  font-size: 14px;
-  color: var(--muted);
-  transition: color 0.25s var(--ease);
-}
-
-.foot-col a:hover {
-  color: var(--text);
-}
-
-.foot-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 30px;
-  border-top: 1px solid var(--line-soft);
-  font-size: 12px;
-  color: var(--faint);
-  font-family: var(--mono);
-}
-
-@media (max-width: 860px) {
-  .foot-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-}
-
 /* ---------- reveal ---------- */
 .rv {
   opacity: 0;
@@ -1767,10 +1692,6 @@ button {
 
 .rows-tight .row {
   padding: 14px 0;
-}
-
-.foot-bar a:hover {
-  color: var(--text);
 }
 
 .split {
@@ -2036,9 +1957,6 @@ button {
 
 /* very narrow phones */
 @media (max-width: 520px) {
-  .foot-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .card-kind {
     white-space: normal;
   }
