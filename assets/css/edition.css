@@ -27,9 +27,9 @@
   --accent-deep: #a66f4a;
   --fail: #efa69a;
   --cjk: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --sans: 'Geist', var(--cjk);
-  --display-sans: 'Geist', 'Frontier Sans SC', var(--cjk);
-  --mono: 'Plex Mono', 'Geist', 'Microsoft YaHei', ui-monospace, monospace;
+  --sans: var(--latin), var(--cjk);
+  --display-sans: var(--latin), 'Frontier Sans SC', var(--cjk);
+  --mono: 'Plex Mono', var(--latin), 'Microsoft YaHei', ui-monospace, monospace;
   --shell: 1320px;
   --gut: clamp(20px, 5.25vw, 84px);
   --mast-height: 66px;

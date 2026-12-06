@@ -154,7 +154,7 @@
 .about-contact h3, .about-details h3 { color: var(--muted); }
 .about-contact a {
   display: inline-block; margin-top: 6px; padding-block: 3px; max-width: 100%; overflow-wrap: anywhere;
-  color: var(--heading); font: 470 clamp(1.25rem, 2vw, 1.875rem)/1.45 var(--sans);
+  color: var(--heading); font: 600 clamp(1.625rem, 3vw, 2.5rem)/1.3 var(--sans); letter-spacing: -.03em;
   text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--accent); text-decoration-thickness: 1px;
 }
 .about-details { border-top: 1px solid var(--rule); }
@@ -176,6 +176,9 @@
 .about-resources a span { color: var(--accent); }
 .about-samples p { color: var(--muted); font-size: .875rem; margin: 5px 0 0; }
 .about-section a:is(:hover, :focus-visible) { color: var(--accent-hover); }
+@media (max-width: 540px) {
+  .about-contact a { font-size: clamp(1.25rem, 6vw, 1.625rem); }
+}
 @media (max-width: 760px) {
   .about-section { min-height: auto; padding-block: 48px 52px; }
   .about-layout { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
