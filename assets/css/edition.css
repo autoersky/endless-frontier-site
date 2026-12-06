@@ -1,0 +1,89 @@
+@font-face {
+  font-family: 'Frontier Sans SC';
+  src: url('../fonts/frontier-sans-sc.woff2') format('woff2');
+  font-weight: 400 650;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #0c1119;
+  --ink: #eef2f5;
+  --accent: #f4ac73;
+  --night: #0b1018;
+  --muted: #aebac8;
+  --rule: #303b49;
+  --bg: var(--paper);
+  --bg-raise: #121923;
+  --panel: #151d29;
+  --line: var(--rule);
+  --line-soft: #26303c;
+  --text: var(--ink);
+  --heading: var(--ink);
+  --faint: #99a7b8;
+
+  --accent-hover: #ffd4a8;
+  --accent-deep: #a66f4a;
+  --fail: #efa69a;
+  --cjk: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --sans: 'Geist', var(--cjk);
+  --display-sans: 'Geist', 'Frontier Sans SC', var(--cjk);
+  --mono: 'Plex Mono', 'Geist', 'Microsoft YaHei', ui-monospace, monospace;
+  --shell: 1320px;
+  --gut: clamp(20px, 5.25vw, 84px);
+  --mast-height: 66px;
+  --ease: cubic-bezier(.22,.68,.21,1);
+}
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); overflow-x: visible; }
+body::after { content: none; }
+::selection { color: #17120e; background: #f6b685; }
+.shell { width: min(var(--shell), calc(100% - 2 * var(--gut))); margin-inline: auto; }
+:focus-visible { outline: 3px solid #ffd3a5; outline-offset: 3px; }
+.skip-link { position: fixed; color: #21170e; background: var(--accent); }
+html:has(:focus-visible) { scroll-behavior: auto; }
+.mast-brand {
+  display: inline-flex; align-items: center; gap: 11px;
+  white-space: nowrap; line-height: 1; text-decoration: none;
+}
+.mast-brand > span:last-child { display: grid; gap: 6px; font: 600 1.25rem/1 var(--display-sans); letter-spacing: .055em; }
+.mast-brand small { font: 550 9px/1 var(--sans); letter-spacing: .135em; text-transform: uppercase; }
+.frontier-mark, .brand-mark {
+  display: block; position: relative; flex: none; width: 29px; height: 29px;
+  color: var(--accent); border: 1.5px solid currentColor; border-radius: 45% 14% 45% 14%; transform: rotate(-13deg);
+}
+.frontier-mark::before, .frontier-mark::after, .brand-mark::before, .brand-mark::after { content: ''; position: absolute; }
+.frontier-mark::before, .brand-mark::before { inset: 5px -3px; border: 1.5px solid currentColor; border-radius: 50%; transform: rotate(-32deg); }
+.frontier-mark::after, .brand-mark::after { inset: 9px; background: #ffd2a3; border-radius: 1px; transform: rotate(45deg); }
+.site-foot {
+  --ink: #f5f7fc; --text: var(--ink); --heading: var(--ink); --muted: #bac6d8; --faint: #a8b5cb;
+  --rule: #34415b; --line: var(--rule); --line-soft: var(--rule);
+  color: var(--ink); background: var(--night); padding: clamp(48px, 5.5vw, 80px) 0 26px;
+}
+.site-foot :focus-visible { outline-color: #ffd3a5; }
+.site-foot .frontier-mark { color: var(--accent); }
+.foot-grid { grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: clamp(20px,3vw,50px); padding-bottom: 42px; }
+.foot-col :is(h3,h4) { font: 590 .9375rem/1.55 var(--sans); color: var(--ink); margin-bottom: 14px; }
+.foot-brand h2 { font-size: 1.05rem; font-weight: 550; }
+.foot-brand p, .foot-col a, .foot-col li { font-size: .9rem; }
+.foot-col a, .foot-bar a { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: #748190; overflow-wrap: anywhere; }
+.foot-col a:hover, .foot-bar a:hover { color: white; text-decoration-color: currentColor; }
+.foot-bar { align-items: center; gap: 16px; color: var(--muted); padding-top: 20px; }
+@media (max-width: 960px) { .foot-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 32px; } }
+@media (max-width: 760px) {
+  :root { --gut: clamp(18px,5vw,34px); --mast-height: 64px; }
+  .mast-brand { gap: 8px; }
+  .mast-brand > span:last-child { font-size: 18px; gap: 5px; }
+  .mast-brand small { font-size: 8px; }
+  .frontier-mark, .brand-mark { width: 30px; height: 30px; }
+}
+@media (max-width: 540px) {
+  .foot-grid { grid-template-columns: 1fr; gap: 26px; }
+  .foot-bar { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
