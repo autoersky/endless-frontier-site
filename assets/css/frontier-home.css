@@ -50,7 +50,6 @@
 .frontier-intro {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid;
-  grid-template-rows: 1fr auto;
   min-height: calc(100vh - var(--mast-height) - 1px);
   min-height: calc(100svh - var(--mast-height) - 1px);
   background-color: var(--paper);
@@ -89,14 +88,6 @@
 .intro-access a:hover { color: var(--accent); }
 .intro-art { position: relative; align-self: stretch; min-width: 0; pointer-events: none; }
 .intro-art .frontier-field { position: absolute; inset: 0 -8% 0 -10%; }
-.collection-stats {
-  margin-block: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block-start: 1px solid var(--line); padding-block: 16px 19px;
-}
-.collection-stats > div { display: flex; align-items: baseline; column-gap: clamp(12px, 1.5vw, 24px); }
-.collection-stats > div + div { padding-left: clamp(20px, 3.4vw, 60px); border-left: 1px solid var(--line); }
-.collection-stats dt { color: var(--muted); font: 400 .9rem/1.5 var(--display-sans); }
-.collection-stats dd { order: -1; margin: 0; font: 470 clamp(1.875rem, 2.6vw, 2.625rem)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.025em; color: var(--heading); }
 
 /* The ring and its static fallback share a frame inside the hero. */
 .intro-art { pointer-events: auto; }
@@ -125,7 +116,6 @@
 .action-solid { border-radius: 4px; }
 .action-outline { min-height: 44px; }
 .intro-access a:hover { text-decoration-color: var(--accent); }
-.collection-stats { padding-block: 19px 21px; }
 .home .section-head h2 { font: 540 clamp(2rem,3.35vw,3.375rem)/1.25 var(--display-sans); letter-spacing: 0; }
 #updates { padding-block: clamp(48px,6.5vw,100px); background: var(--paper); }
 #updates .section-head { margin-bottom: 32px; }
@@ -229,11 +219,6 @@
   .intro-art { flex: 1 0 clamp(180px,50vw,300px); margin-inline: calc(0px - var(--gut)); }
   .intro-art .frontier-field { inset: 0; }
   .field-motion { right: var(--gut); bottom: 10px; width: 44px; height: 44px; }
-  .collection-stats { grid-template-columns: 1fr 1fr 1.32fr; padding-block: 15px; }
-  .collection-stats > div { flex-direction: column; gap: 4px; }
-  .collection-stats > div + div { padding-left: 15px; }
-  .collection-stats dd { font-size: 32px; }
-  .collection-stats dt { font-size: .8125rem; line-height: 1.5; }
 }
 @media (max-width: 365px) {
   .mast-inner { column-gap: 6px; }
@@ -244,7 +229,6 @@
   .mast-download .download-symbol { display: none; }
   .intro-actions { gap: 8px 14px; }
   .intro-art { flex-basis: 165px; }
-  .collection-stats > div + div { padding-left: 9px; }
 }
 @media (min-width: 761px) and (max-height: 600px) {
   .intro-layout { min-height: 390px; }

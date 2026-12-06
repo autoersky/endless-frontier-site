@@ -115,12 +115,7 @@
   });
 
   if (document.documentElement.classList.contains('intro-arrival')) {
-    const stats = document.querySelector('.collection-stats');
-    stats.classList.add('waiting-for-arrival');
-    window.addEventListener('frontier-entry-end', () => {
-      stats.classList.remove('waiting-for-arrival');
-      start();
-    }, {once: true});
+    window.addEventListener('frontier-entry-end', start, {once: true});
   } else {
     start();
   }
