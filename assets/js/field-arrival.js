@@ -20,7 +20,6 @@
   let elapsed = 0;
   let previous;
   let lastFormation;
-  let returnHash = '';
 
   function send(canvas, name, detail) {
     canvas.dispatchEvent(new CustomEvent(name, {detail}));
@@ -35,10 +34,9 @@
     send(sky, 'meteor-frame', null);
     page.classList.remove('intro-cover', 'intro-arrival');
     curtain.style.removeProperty('--entry-shade');
-    if (returnHash && returnHash === location.hash && event?.type !== 'pagehide') {
-      document.getElementById(returnHash.slice(1))?.scrollIntoView({behavior: 'instant'});
+    if (event?.type !== 'pagehide' && event?.type !== 'hashchange') {
+      window.scrollTo({top: 0, behavior: 'instant'});
     }
-    returnHash = '';
     window.dispatchEvent(new Event('frontier-entry-end'));
   }
 
@@ -81,8 +79,10 @@
     run = new AbortController();
     const {signal} = run;
     lastFormation = 0;
-    returnHash = location.hash === '#top' ? '' : location.hash;
     page.classList.add('intro-cover', 'intro-arrival');
+    // An intro can start with a section fragment only on reload. Replace that
+    // destination so the browser lands on the hero when the viewport unlocks.
+    if (location.hash && location.hash !== '#top') location.replace('#top');
 
     for (const type of ['wheel', 'touchmove', 'pointerdown', 'pagehide']) {
       window.addEventListener(type, finish, {signal, passive: true});
@@ -90,7 +90,7 @@
     window.addEventListener('keydown', event => {
       if (['Escape', 'Tab', 'Enter', ' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) finish();
     }, {signal});
-    window.addEventListener('hashchange', () => { if (location.hash !== '#top') finish(); }, {signal});
+    window.addEventListener('hashchange', event => { if (location.hash !== '#top') finish(event); }, {signal});
     field.addEventListener('field-pause', finish, {signal});
     motion.addEventListener('change', () => { if (motion.matches) finish(); }, {signal});
     document.addEventListener('visibilitychange', resumeWhenVisible, {signal});
