@@ -57,17 +57,17 @@
       </ul>
     </aside>
     <div class="detail">
-      <h2 class="h2" id="input">数据输入</h2>
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
       <p class="p-body">ALE 样例为 Harbor 格式，包含 5 道 Windows / FreeCAD 整机工程题。每题包含 <b>64 组物理组件</b>、<b>6 组公开设计配置</b>和 <b>9 个运动采样</b>。</p>
 
-      <h2 class="h2" id="task">Benchmark 任务</h2>
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
       <p class="p-body">覆盖宽幅床身扩展、高净空改型、主轴接口换型、紧凑机型改型和扩容整机合版。模型在 GUI 中完成装配，并提交 FreeCAD 原生模型、STEP、BOM 与检验表。</p>
 
-      <h2 class="h2" id="grading">判分方式</h2>
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
       <p class="p-body">评分维度涵盖结构、接口、设计变更传递、运动与交付文件。总分至少为 0.90 且所有关键项通过时，整题通过。</p>
       <dl class="rows rows-tight"><div class="row"><dt>权重</dt><dd class="v">结构 0.15 · 接口 0.25 · 设计变更传递 0.30 · 运动 0.20 · 交付文件 0.10</dd></div><div class="row"><dt>环境</dt><dd class="v">Windows 虚拟机 + FreeCAD 0.20.2，8 vCPU / 16 GB。Agent 时限 4 小时，判分器时限 10800 秒。</dd></div></dl>
 
-      <h2 class="h2" id="results">归档模型结果</h2>
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
       <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
       <div class="score-scroll"><table class="scores">
   <thead><tr><th scope="col">任务</th><th scope="col">状态</th></tr></thead>
@@ -75,7 +75,7 @@
 </table></div>
 <p class="note">该样例包暂无作答模型成绩。</p>
       
-      <h3 class="h3">整机几何，直接读自 STEP</h3>
+      <h3 class="h3" data-reveal>整机几何，直接读自 STEP</h3>
       <p class="p-intro">
         下面五台机器的线框不是示意图，而是从各题参考解 <span class="mono">solution/gold/machine.step</span>（单台约 31 MB）中逐条解析出的 <span class="mono">CARTESIAN_POINT → VERTEX_POINT → EDGE_CURVE</span>。为避免公开可复用的答案几何，预览已统一吸附到 5 mm 网格。
       </p>
@@ -106,7 +106,7 @@
       <p class="note" id="cad-name">assembly_005 · 宽幅床身扩展与双侧传动整机重建</p>
 
 
-      <h2 class="h2" id="sources">来源与引用</h2>
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
       <dl class="rows">
         <div class="row"><dt>样例包</dt><dd class="v"><b>ALE-harbor-1114.zip</b> · 1.00 GB</dd></div>
         <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">gui-bench-five-harbor/README.md</span> · <span class="mono">各题 environment/input/ATTRIBUTION.md</span> · <span class="mono">各题 solution/gold/machine.step</span></dd></div>
@@ -155,5 +155,6 @@
 </footer>
 <script src="../assets/js/site.js?v=20261205b" defer></script>
 <script src="../assets/js/viewer.js?v=20261204" defer></script>
+<script src="../assets/js/scroll-motion.js" defer></script>
 </body>
 </html>

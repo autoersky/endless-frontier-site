@@ -70,6 +70,12 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 .foot-col a, .foot-bar a { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: #748190; overflow-wrap: anywhere; }
 .foot-col a:hover, .foot-bar a:hover { color: white; text-decoration-color: currentColor; }
 .foot-bar { align-items: center; gap: 16px; color: var(--muted); padding-top: 20px; }
+[data-count] { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
+.count-frame { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro-arrival .collection-stats.waiting-for-arrival, [data-count-pending], .count-final { opacity: 0; }
+  .count-frame { position: absolute; inset: 0; display: block; pointer-events: none; user-select: none; }
+}
 @media (max-width: 960px) { .foot-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 32px; } }
 @media (max-width: 760px) {
   :root { --gut: clamp(18px,5vw,34px); --mast-height: 64px; }

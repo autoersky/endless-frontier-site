@@ -57,17 +57,17 @@
       </ul>
     </aside>
     <div class="detail">
-      <h2 class="h2" id="input">数据输入</h2>
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
       <p class="p-body">合并包收录 3 道返修题和 4 道新提交题。每题附题面、输入数据、环境和验收测试，并保留各批次的模型作答与评测记录。</p>
 
-      <h2 class="h2" id="task">Benchmark 任务</h2>
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
       <p class="p-body"><b>地学 · 古环境重建</b>：重建沉积岩芯的花粉组成并预测炭屑浓度。<br><b>机械工程 · 步态与控制</b>：重建步态标记点和地面反作用力，计算执行器控制方案。<br><b>统计学 · 频谱分析</b>：预测缺失频谱与配对谱差，判别平稳性并实现傅里叶变换。<br><b>统计学 · 组合风险</b>：从股票收益推断行业、预测风险并构建投资组合。<br><b>材料科学 · GaN 衍射（返修）</b>：结合倒易空间图与相组成分析层错、极性及缺陷起始边界。<br><b>化学 · 赤铁矿光阳极（返修）</b>：分析光阳极动力学与全谱瞬态吸收，比较经验模型。<br><b>生命科学 · 转录组与群体变异（返修）</b>：整合已有 RNA 测序与群体变异观测，比较表达响应。</p>
 
-      <h2 class="h2" id="grading">判分方式</h2>
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
       <p class="p-body">使用随包记录的整题通过结果。新提交包以各次结算记录为准，返修包以题内轨迹索引为准。</p>
       
 
-      <h2 class="h2" id="results">归档模型结果</h2>
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
       <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
       <div class="score-scroll"><table class="scores">
   <thead><tr><th scope="col">任务</th><th scope="col">GPT-6.2-Astra</th><th scope="col">Qwen4-Max</th><th scope="col">Claude Opus 5.5</th></tr></thead>
@@ -76,7 +76,7 @@
 <p class="note">† 赤铁矿题的 Qwen4-Max 有 2 次自动判分和 1 次独立判定，均未通过。GaN 返修版和材料科学样例包中的 11 月 26 日版本各自保留原批次成绩。</p>
       
 
-      <h2 class="h2" id="sources">来源与引用</h2>
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
       <dl class="rows">
         <div class="row"><dt>样例包</dt><dd class="v"><b>tbscience-merged-20261201.tar.gz</b> · 3.99 GB</dd></div>
         <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">trajectories/index.json</span> · <span class="mono">runN/result.json</span> · <span class="mono">verifier/reward.txt</span></dd></div>
@@ -125,5 +125,6 @@
 </footer>
 <script src="../assets/js/site.js?v=20261205b" defer></script>
 
+<script src="../assets/js/scroll-motion.js" defer></script>
 </body>
 </html>

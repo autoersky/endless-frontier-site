@@ -57,17 +57,17 @@
       </ul>
     </aside>
     <div class="detail">
-      <h2 class="h2" id="input">数据输入</h2>
+      <h2 class="h2" id="input" data-reveal>数据输入</h2>
       <p class="p-body">T_N 开放研究题给出整数 N ≥ 2、外部参数与已知积分关系。样例包含题面、计算环境，以及 GPT-6.2-Astra 的 8 条独立复测轨迹。</p>
 
-      <h2 class="h2" id="task">Benchmark 任务</h2>
+      <h2 class="h2" id="task" data-reveal>Benchmark 任务</h2>
       <p class="p-body">提交一般秩椭圆亏格的计算通式，说明恢复通式所需的物理假设，并交付 Python 求值程序。</p>
 
-      <h2 class="h2" id="grading">判分方式</h2>
+      <h2 class="h2" id="grading" data-reveal>判分方式</h2>
       <p class="p-body">综合科学评审与独立数值检查。有限秩检查用于验证候选公式的特定推论。GPT-6.2-Astra 担任首轮评审，未决的评审可交由 Claude Fable 5.2 复核。</p>
       <dl class="rows rows-tight"><div class="row"><dt>环境</dt><dd class="v">Harbor 0.25.0 任务包，无网络 Python 环境，8 小时预算，固定 <span class="mono">mpmath==1.3.0</span>。主办方未提供已验证的全秩 oracle 解。</dd></div></dl>
 
-      <h2 class="h2" id="results">归档模型结果</h2>
+      <h2 class="h2" id="results" data-reveal>归档模型结果</h2>
       <p class="p-intro">数字为通过次数／已判作答次数。<span class="mono">—</span> 表示样例包未记录该模型的作答成绩。</p>
       <div class="score-scroll"><table class="scores">
   <thead><tr><th scope="col">任务</th><th scope="col">GPT-6.2-Astra</th></tr></thead>
@@ -75,7 +75,7 @@
 </table></div>
 <p class="note">8 次独立作答均已判定，复核后 0 次通过（pass@8 = 0）。</p>
       
-      <h3 class="h3">八条轨迹，逐条核对</h3>
+      <h3 class="h3" data-reveal>八条轨迹，逐条核对</h3>
       <p class="p-intro">下表的每一次调用都来自 <span class="mono">evidence/astra/{1..8}/trajectory.jsonl</span>。计数为工具调用总数，其中绝大多数是在读系统时间。</p>
       <div class="score-scroll"><table class="scores">
         <thead><tr><th scope="col">轨迹</th><th scope="col">工具调用</th><th scope="col">其中读时钟</th><th scope="col">结局</th></tr></thead>
@@ -94,7 +94,7 @@
       <p class="note">轨迹 1 的完整过程见<a href='../index.html#trace' style='color:var(--accent);'>首页的逐步回放</a>。</p>
     
 
-      <h2 class="h2" id="sources">来源与引用</h2>
+      <h2 class="h2" id="sources" data-reveal>来源与引用</h2>
       <dl class="rows">
         <div class="row"><dt>样例包</dt><dd class="v"><b>horizonmath-demo-withAstra-20261130.tar.gz</b> · 7.9 MB</dd></div>
         <div class="row"><dt>包内资料</dt><dd class="v"><span class="mono">README.md</span> · <span class="mono">T_N/README.md</span> · <span class="mono">T_N/evidence/README.md</span> · <span class="mono">T_N/evidence/astra/{1..8}/trajectory.jsonl</span></dd></div>
@@ -143,5 +143,6 @@
 </footer>
 <script src="../assets/js/site.js?v=20261205b" defer></script>
 
+<script src="../assets/js/scroll-motion.js" defer></script>
 </body>
 </html>
