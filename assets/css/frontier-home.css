@@ -20,7 +20,7 @@
 .mast-inner { display: flex; align-items: center; gap: clamp(18px, 3.2vw, 48px); min-height: var(--mast-height); }
 .mast-brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; white-space: nowrap; }
 .mast-brand > span:last-child { gap: 5px; }
-.mast-brand small { font: 500 10px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: #b9c6d4; }
+.mast-brand small { font: 500 10px/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .frontier-mark {
   position: relative; display: block; width: 29px; height: 29px;
   transform: rotate(-13deg); border: 1.5px solid var(--accent); border-radius: 45% 14% 45% 14%;
@@ -29,7 +29,7 @@
 .frontier-mark::before { inset: 5px -3px; border: 1.5px solid var(--accent); transform: rotate(-32deg); border-radius: 50%; }
 .frontier-mark::after { inset: 9px; background: #ffd0a5; transform: rotate(45deg); border-radius: 1px; }
 .mast-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 34px); }
-.mast-links a { position: relative; font: 450 .9375rem/1.5 var(--display-sans); color: #b7c3d1; white-space: nowrap; padding: 20px 0; }
+.mast-links a { position: relative; font: 450 .9375rem/1.5 var(--display-sans); color: var(--muted); white-space: nowrap; padding: 20px 0; }
 .mast-links a:hover, .mast-links a[aria-current] { color: var(--accent); }
 .mast-links a[aria-current]::after {
   content: ""; position: absolute; height: 2px; bottom: 11px; left: 0; right: 0; background: var(--accent);
@@ -54,7 +54,7 @@
   min-height: calc(100vh - var(--mast-height) - 1px);
   min-height: calc(100svh - var(--mast-height) - 1px);
   background-color: var(--paper);
-  background-image: var(--sky);
+  background-image: var(--surface-grid);
 }
 .intro-layout {
   position: relative;
@@ -70,7 +70,7 @@
   letter-spacing: .01em; color: var(--heading);
 }
 .intro-copy h1 em { font: inherit; }
-.intro-description { max-width: 28em; font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.8; color: #bac5d1; text-wrap: pretty; }
+.intro-description { max-width: 28em; font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.8; color: var(--muted); text-wrap: pretty; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 21px; }
 .action-solid, .action-outline {
   display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px;
@@ -95,7 +95,7 @@
 }
 .collection-stats > div { display: flex; align-items: baseline; column-gap: clamp(12px, 1.5vw, 24px); }
 .collection-stats > div + div { padding-left: clamp(20px, 3.4vw, 60px); border-left: 1px solid var(--line); }
-.collection-stats dt { color: #b3bfcb; font: 400 .9rem/1.5 var(--display-sans); }
+.collection-stats dt { color: var(--muted); font: 400 .9rem/1.5 var(--display-sans); }
 .collection-stats dd { order: -1; margin: 0; font: 470 clamp(1.875rem, 2.6vw, 2.625rem)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.025em; color: var(--heading); }
 
 /* The ring and its static fallback share a frame inside the hero. */
@@ -108,13 +108,13 @@
 .field-motion {
   position: absolute; right: 0; bottom: clamp(12px,4vh,50px); z-index: 2;
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid #8292a6; background: var(--night); color: var(--text);
+  border: 1px solid var(--control-line); background: var(--night); color: var(--text);
 }
 .field-motion span { width: 10px; height: 11px; border-inline: 3px solid currentColor; }
 .field-motion.is-paused span { width: 0; height: 0; margin-left: 2px; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
 .field-motion:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); }
 .home .frontier-mast { background: var(--night); }
-.home .mast-brand small { color: #c1ccd7; }
+.home .mast-brand small { color: var(--muted); }
 .home .mast-download, .home .mast-menu { min-height: 42px; border-radius: 4px; }
 .mast-links a { transition: color 150ms var(--ease); }
 .mast-links a[aria-current]::after { background: var(--accent); }
@@ -136,7 +136,7 @@
   display: grid; align-items: center; min-height: calc(100svh - var(--mast-height) - 94px);
   padding-block: clamp(64px, 9vh, 112px); border-top: 1px solid var(--rule);
   background-color: var(--paper);
-  background-image: var(--sky);
+  background-image: var(--surface-grid);
 }
 .about-layout {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);

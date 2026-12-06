@@ -8,22 +8,24 @@
 
 :root {
   color-scheme: dark;
-  --paper: #202b3c;
+  --paper: #000000;
   --ink: #eef2f5;
   --accent: #f4ac73;
-  --night: #1e2839;
-  --muted: #aebac8;
-  --rule: #46546a;
+  --night: var(--paper);
+  --muted: #bababa;
+  --rule: #393939;
   --bg: var(--paper);
-  --bg-raise: #2f3d52;
-  --panel: #273245;
-  --sky: linear-gradient(0deg, rgb(8 20 36 / 20%), transparent 88%),
-         linear-gradient(90deg, var(--night), var(--panel));
+  --bg-raise: #191919;
+  --panel: #0b0b0b;
+  --grid-line: rgb(255 255 255 / 3.2%);
+  --surface-grid: repeating-linear-gradient(90deg, var(--grid-line) 0 2px, transparent 2px 72px),
+                  repeating-linear-gradient(0deg, var(--grid-line) 0 2px, transparent 2px 72px);
   --line: var(--rule);
-  --line-soft: #39465b;
+  --line-soft: #262626;
+  --control-line: #737373;
   --text: var(--ink);
   --heading: var(--ink);
-  --faint: #a1afc0;
+  --faint: #a4a4a4;
 
   --accent-hover: #ffd4a8;
   --accent-deep: #a66f4a;
@@ -60,7 +62,6 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 .frontier-mark::before, .brand-mark::before { inset: 5px -3px; border: 1.5px solid currentColor; border-radius: 50%; transform: rotate(-32deg); }
 .frontier-mark::after, .brand-mark::after { inset: 9px; background: #ffd2a3; border-radius: 1px; transform: rotate(45deg); }
 .site-foot {
-  --ink: #f5f7fc; --text: var(--ink); --heading: var(--ink); --muted: #bac6d8; --faint: #a8b5cb;
   color: var(--ink); background: var(--night); padding: 21px 0;
 }
 .site-foot :focus-visible { outline-color: #ffd3a5; }

@@ -1,8 +1,8 @@
 /* The catalog and evaluation share a measure, heading scale and ruled rows. */
 #datasets, #evaluation {
-  --index-control-line: #66778b;
+  --index-control-line: var(--control-line);
   --index-hover: var(--bg-raise);
-  --index-highlight: #343f4e;
+  --index-highlight: #212121;
   color: var(--ink);
   padding-block: clamp(54px, 6.3vw, 100px);
 }
@@ -100,7 +100,7 @@
 }
 .catalog-entry-name i { display: inline-block; margin-inline: .45em; vertical-align: middle; width: 2px; height: 2px; background: currentColor; }
 .catalog-entry > p {
-  margin: 0; color: #c1ccd8; font-size: .9275rem; line-height: 1.65;
+  margin: 0; color: var(--muted); font-size: .9275rem; line-height: 1.65;
   letter-spacing: 0; overflow-wrap: anywhere;
 }
 .catalog-entry p b {
@@ -146,7 +146,7 @@
 #evaluation .table-frame {
   position: relative; margin: 0; border: 0; border-block: 1px solid var(--rule);
   border-radius: 0; background: var(--paper); overflow-x: auto;
-  overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #67788b var(--paper);
+  overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: var(--control-line) var(--paper);
 }
 #evaluation .score-scroll { display: flex; gap: 4px; }
 #evaluation .score-scroll button { width: 36px; min-height: 40px; padding: 0; font-size: 1.2rem; }

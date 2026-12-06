@@ -1,4 +1,4 @@
-/* Deep-blue reading surfaces for the public sample archive. */
+/* Reading surfaces for the public sample archive. */
 body.edition-page {
   --bg: var(--paper);
   --text: var(--ink);
@@ -42,13 +42,13 @@ body.edition-page .site-head .nav-cta { color: var(--accent); background: var(--
 body.edition-page .site-head .nav-cta:hover { color: var(--night); background: var(--accent); border-color: var(--accent); }
 body.edition-page .detail-menu { display: none; color: var(--ink); }
 
-body.edition-page .page-head { background-color: var(--paper); background-image: var(--sky); padding: clamp(21px, 2.4vw, 40px) 0 clamp(36px, 4.6vw, 76px); border-bottom: 1px solid var(--rule); }
+body.edition-page .page-head { background-color: var(--paper); background-image: var(--surface-grid); padding: clamp(21px, 2.4vw, 40px) 0 clamp(36px, 4.6vw, 76px); border-bottom: 1px solid var(--rule); }
 body.edition-page .crumb {
   display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 clamp(30px, 4.3vw, 66px);
   color: var(--faint); font: 450 .8125rem/1.6 var(--sans); text-transform: none; letter-spacing: 0;
 }
 body.edition-page .crumb a { color: var(--faint); text-decoration: none; }
-body.edition-page .crumb .sep { color: #8995a2; opacity: 1; }
+body.edition-page .crumb .sep { color: var(--faint); opacity: 1; }
 body.edition-page .crumb a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
 .record-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .37fr); gap: clamp(24px, 6vw, 96px); align-items: end; }
 .record-summary { min-width: 0; }
@@ -66,7 +66,7 @@ body.edition-page .section { border: 0; padding-block: clamp(42px, 5vw, 80px) cl
 .edition-page :is(.split, .detail, .stage, .row > *) { min-width: 0; }
 .edition-page .split > aside { position: sticky; top: 102px; }
 body.edition-page .split > aside .label {
-  margin: 0; padding: 0 0 12px; border-bottom: 1px solid #526171;
+  margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--rule);
   color: var(--faint); font: 550 .8125rem/1.5 var(--sans); letter-spacing: .02em;
 }
 body.edition-page .split > aside ul { margin: 0; padding: 8px 0 0; }
@@ -107,7 +107,7 @@ body.edition-page .btn { display: inline-flex; gap: 12px; align-items: center; j
 body.edition-page .btn-primary { background: var(--accent); color: var(--night); border: 1px solid var(--accent); }
 body.edition-page .btn-primary::before { display: none; }
 body.edition-page .btn-primary:hover { background: #ffc79f; }
-body.edition-page .btn-ghost { background: transparent; color: var(--ink); border-color: #677584; }
+body.edition-page .btn-ghost { background: transparent; color: var(--ink); border-color: var(--control-line); }
 body.edition-page .btn-ghost:hover { background: var(--panel); }
 body.edition-page .callout { background: var(--panel); border-inline-start: 3px solid var(--accent); padding: 20px clamp(16px, 2vw, 28px); color: var(--ink); font-size: 1rem; overflow-wrap: anywhere; }
 body.manifest-page .archive-content .h2 { margin-top: clamp(40px, 4.6vw, 72px); }
@@ -122,7 +122,7 @@ body.edition-page .stage { background: var(--night); border: 1px solid var(--rul
 body.edition-page .stage canvas { display: block; max-width: 100%; height: clamp(270px, 38vw, 500px); }
 body.edition-page .stage-bar { gap: 8px 16px; border-color: var(--rule); padding: 14px; font: 400 .8125rem/1.65 var(--mono); color: var(--muted); align-items: center; }
 .edition-page .cad-tools { display: flex; flex-wrap: wrap; gap: 5px; }
-.edition-page .cad-tools button { border: 1px solid #667280; border-radius: 2px; padding: 5px 9px; min-width: 38px; min-height: 38px; color: var(--ink); font: 450 .875rem/1.3 var(--sans); }
+.edition-page .cad-tools button { border: 1px solid var(--control-line); border-radius: 2px; padding: 5px 9px; min-width: 38px; min-height: 38px; color: var(--ink); font: 450 .875rem/1.3 var(--sans); }
 .edition-page .cad-tools button[aria-pressed=true], .edition-page .cad-tools button:hover { background: var(--accent); color: var(--night); border-color: var(--accent); }
 body.edition-page .tabs button { min-height: 42px; color: var(--faint); font-size: .8125rem; }
 body.edition-page .tabs button[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: var(--night); }

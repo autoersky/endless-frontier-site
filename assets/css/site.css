@@ -354,7 +354,7 @@ button {
   position: absolute;
   inset: 0;
   background-color: var(--paper);
-  background-image: var(--sky);
+  background-image: var(--surface-grid);
   opacity: var(--entry-shade, 1);
 }
 #entry-sky {
