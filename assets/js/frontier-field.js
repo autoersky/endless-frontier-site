@@ -8,7 +8,7 @@
   const tau = Math.PI * 2;
   const resolution = 256;
   const curveMask = resolution - 1;
-  const roll = -.32, cosRoll = Math.cos(roll), sinRoll = Math.sin(roll);
+  const roll = -.69, cosRoll = Math.cos(roll), sinRoll = Math.sin(roll);
   const palette = ['#815044', '#be7248', '#e39b61', '#ffc78c', '#ffe2ad', '#fff3d6', '#537f87', '#81b7b7', '#c2e0d9'];
   const batches = [];
   const pointer = { active: false, x: 0, y: 0 };
@@ -248,7 +248,7 @@
     const rebuild = !batches.length || compact !== (width < 520);
     width = w; height = h; density = d;
     pointer.active = false;
-    scale = Math.min(width * .45, height * .79);
+    scale = Math.min(width * .54, height * .68);
     canvas.width = Math.round(w * d);
     canvas.height = Math.round(h * d);
     glow.width = Math.max(1, Math.round(w / 5));

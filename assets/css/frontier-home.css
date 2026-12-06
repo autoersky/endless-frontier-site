@@ -10,6 +10,7 @@
 .home main > section[id] { scroll-margin-top: var(--mast-height); }
 .home .rv, .home .step { opacity: 1; transform: none; }
 .home { --page-ink: var(--paper); --action-ink: #271a10; }
+.home .frontier-mast, .frontier-intro { --shell: 124rem; }
 .frontier-mast {
   position: sticky;
   inset-block-start: 0;
@@ -59,18 +60,19 @@
   position: relative;
   display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: center;
 }
-.intro-copy { position: relative; z-index: 2; padding: clamp(16px, 1.25vw, 26px) 0; font-family: var(--display-sans); }
+.intro-copy { position: relative; z-index: 2; padding-block: clamp(32px, 5svh, 80px); font-family: var(--display-sans); }
 .intro-copy h1 {
-  margin: 0 0 20px;
-  font: 650 clamp(3.5rem, 5.2vw, 5.25rem)/1.17 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
-  letter-spacing: .01em; color: var(--heading);
+  margin: 0 0 clamp(22px, 3.6svh, 44px);
+  font: 650 clamp(4.5rem, min(9.3vw, 16svh), 11.75rem)/1.04 'Frontier Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  letter-spacing: -.025em; color: var(--heading);
 }
-.intro-copy h1 em { font: inherit; }
-.intro-description { max-width: 28em; font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.8; color: var(--muted); text-wrap: pretty; }
-.intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 21px; }
+.title-join { display: block; }
+.intro-copy h1 em { display: block; font: inherit; color: var(--muted); }
+.intro-description { max-width: 24em; font-size: clamp(1.0625rem, 1.45vw, 1.5rem); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: clamp(20px, 3.3svh, 36px); }
 .action-solid, .action-outline {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px;
-  border: 1px solid transparent; border-radius: 5px; font-size: .9375rem; line-height: 1.5; font-weight: 530;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 11px 24px;
+  border: 1px solid transparent; border-radius: 5px; font-size: 1rem; line-height: 1.5; font-weight: 530;
   transition: background .18s, border-color .18s;
 }
 .action-solid { background: var(--accent); color: var(--action-ink); }
@@ -84,13 +86,13 @@
 .intro-access a { text-decoration: underline; text-underline-offset: .2em; }
 .intro-access a:hover { color: var(--accent); }
 .intro-art { position: relative; align-self: stretch; min-width: 0; pointer-events: none; }
-.intro-art .frontier-field { position: absolute; inset: 0 -8% 0 -10%; }
+.intro-art .frontier-field { position: absolute; inset: 0 -12% 0 -12%; }
 
 /* The ring and its static fallback share a frame inside the hero. */
 .intro-art { pointer-events: auto; }
 .frontier-field { isolation: isolate; overflow: hidden; }
 .frontier-field canvas, .field-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.field-poster { display: block; object-fit: contain; }
+.field-poster { display: block; object-fit: contain; object-position: 50% 53%; }
 .frontier-field canvas { display: block; transform-origin: 50% 53%; }
 .field-ready .field-poster { visibility: hidden; }
 .field-motion {
@@ -108,7 +110,6 @@
 .mast-links a[aria-current]::after { background: var(--accent); }
 .mast-links a:hover { color: var(--heading); }
 .intro-copy { padding-inline-end: clamp(16px,2.3vw,40px); }
-.intro-actions { gap: 14px 22px; margin-top: 24px; }
 .intro-access { margin-top: 11px; gap: 3px 9px; line-height: 1.7; }
 .action-solid { border-radius: 4px; }
 .action-outline { min-height: 44px; }
@@ -187,10 +188,14 @@
   .mast-links { gap: 16px; }
   .intro-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
   .intro-copy { padding-inline-end: 10px; }
-  .intro-copy h1 { font-size: clamp(3.25rem,6.4vw,4.125rem); }
 }
-@media (min-width: 761px) and (max-width: 1020px) and (min-height: 850px) {
-  .frontier-intro { min-height: min(78svh,770px); }
+@media (min-width: 761px) and (max-width: 1020px) and (orientation: portrait) {
+  .intro-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(22rem, 1fr); }
+  .intro-copy { padding: clamp(32px, 4.4svh, 60px) 0 0; }
+  .title-join { display: inline; }
+  .intro-copy h1 { font-size: clamp(5rem, 12vw, 7rem); }
+  .intro-description { max-width: 30em; }
+  .intro-art .frontier-field { inset: 0; }
 }
 @media (max-width: 760px) {
   :root { --mast-height: 60px; }
@@ -205,14 +210,15 @@
   .frontier-mast[data-menu-ready] .mast-links.is-open { display: flex; }
   .frontier-intro { min-height: calc(100svh - var(--mast-height)); }
   .intro-layout { display: flex; flex-direction: column; align-items: stretch; }
-  .intro-copy { padding: clamp(25px,4vh,44px) 0 0; }
-  .intro-copy h1 { font-size: clamp(2.75rem,11.7vw,4.375rem); margin-bottom: 16px; }
+  .intro-copy { padding: clamp(26px,5svh,54px) 0 0; }
+  .title-join { display: inline; }
+  .intro-copy h1 { font-size: clamp(3.25rem,17vw,6.875rem); line-height: 1.08; margin-bottom: 20px; }
   .intro-description { max-width: 32em; font-size: 1rem; line-height: 1.75; }
   .intro-actions { gap: 8px 17px; margin-top: 16px; }
   .action-solid, .action-outline { min-height: 44px; font-size: .9375rem; }
   .action-solid { padding-inline: 16px; }
   .intro-access { margin-top: 8px; }
-  .intro-art { flex: 1 0 clamp(180px,50vw,300px); margin-inline: calc(0px - var(--gut)); }
+  .intro-art { flex: 1 0 clamp(205px,62vw,400px); margin-inline: calc(0px - var(--gut)); }
   .intro-art .frontier-field { inset: 0; }
   .field-motion { right: var(--gut); bottom: 10px; width: 44px; height: 44px; }
 }
@@ -224,10 +230,10 @@
   .mast-menu, .mast-download { padding-inline: 8px; }
   .mast-download .download-symbol { display: none; }
   .intro-actions { gap: 8px 14px; }
-  .intro-art { flex-basis: 165px; }
 }
 @media (min-width: 761px) and (max-height: 600px) {
   .intro-layout { min-height: 390px; }
-  .intro-copy h1 { font-size: clamp(48px,5.1vw,70px); }
+  .title-join { display: inline; }
+  .intro-copy h1 { font-size: clamp(3.5rem,7.6vw,6rem); }
 }
 @media (prefers-reduced-motion: reduce) { .field-motion { display: none; } }

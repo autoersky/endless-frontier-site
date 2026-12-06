@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261206-black-grid">
 <link rel="stylesheet" href="assets/css/release.css">
 <link rel="stylesheet" href="assets/css/edition.css?v=20261206-hero-layout">
-<link rel="stylesheet" href="assets/css/frontier-home.css?v=20261206-hero-title">
+<link rel="stylesheet" href="assets/css/frontier-home.css?v=20261206-cover-scale">
 <link rel="stylesheet" href="assets/css/catalog-evaluation.css?v=20261206-black-grid">
 <script>
 (() => {
@@ -69,7 +69,7 @@
 <section class="frontier-intro" aria-labelledby="hero-title">
   <div class="shell intro-layout">
     <div class="intro-copy" data-enter>
-      <h1 id="hero-title">科学与工程<br><em>训练数据</em></h1>
+      <h1 id="hero-title">科学<span class="title-join">与工程</span><em>训练数据</em></h1>
       <p class="intro-description">面向大模型训练与评测。从数学推导到整机装配，浏览每道任务的原始输入、交付要求与评分依据。</p>
       <div class="intro-actions" id="download">
         <a class="action-solid" href="#datasets">浏览数据目录</a>
@@ -79,10 +79,10 @@
     </div>
     <div class="intro-art">
       <div class="frontier-field" aria-hidden="true">
-        <img class="field-poster" src="assets/images/meteor-poster-780.webp"
-             srcset="assets/images/meteor-poster-780.webp 780w, assets/images/meteor-poster.webp 1560w"
-             sizes="(max-width: 760px) 100vw, (max-width: 1450px) 58vw, 815px"
-             width="1560" height="890" alt="" fetchpriority="high">
+        <img class="field-poster" src="assets/images/meteor-poster-780.webp?v=cover-scale"
+             srcset="assets/images/meteor-poster-780.webp?v=cover-scale 780w, assets/images/meteor-poster.webp?v=cover-scale 1560w"
+             sizes="(max-width: 760px) 100vw, (max-width: 1020px) and (orientation: portrait) 90vw, (max-width: 2152px) 60vw, 1280px"
+             width="1560" height="1239" alt="" fetchpriority="high">
         <canvas id="frontier-field-canvas"></canvas>
       </div>
       <button class="field-motion" type="button" aria-controls="frontier-field-canvas" aria-label="暂停粒子动画" title="暂停粒子动画" hidden><span aria-hidden="true"></span></button>
@@ -528,7 +528,7 @@ JSON</pre>
 </footer>
 
 <script src="assets/js/frontier-home.js" defer></script>
-<script src="assets/js/frontier-field.js?v=20261206-entry" defer></script>
+<script src="assets/js/frontier-field.js?v=20261206-cover-scale" defer></script>
 <script src="assets/js/meteor.js?v=20261206-entry" defer></script>
 <script src="assets/js/field-arrival.js?v=20261206-hero" defer></script>
 <script src="assets/js/catalog-index.js" defer></script>
